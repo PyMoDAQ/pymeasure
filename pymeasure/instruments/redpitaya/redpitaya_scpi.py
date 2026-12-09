@@ -350,20 +350,22 @@ class AnalogOutputFastChannel(Channel):
         "SOUR{ch}:BURS:INITValue?",
         "SOUR{ch}:BURS:INITValue %f",
         """ A floating point property that controls the initial voltage value,
-        from 0 V to 1V, that appears on the fast analog output once it is enabled
+        from -2 V to 2V (+-1V for Original Gen), that appears on the fast analog output once it is enabled
         but before the signal is generated.""",
         validator=strict_range,
-        values=AMPLITUDES,
+        values=OFFSETS,
+        dynamic=True,
     )
 
     burst_last_voltage = Instrument.control(
         "SOUR{ch}:BURS:LASTValue?",
         "SOUR{ch}:BURS:LASTValue %f",
         """ A floating point property that controls the end value of the
-        generated burst signal, from 0 V to 1V.
+        generated burst signal, from -2 V to 2V (+-1V for Original Gen).
         The output will stay on this value until a new signal is generated.""",
         validator=strict_range,
-        values=AMPLITUDES,
+        values=OFFSETS,
+        dynamic=True,
     )
 
     NUM = [1, 65536]
