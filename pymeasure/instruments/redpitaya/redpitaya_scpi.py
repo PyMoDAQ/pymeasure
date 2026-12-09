@@ -350,7 +350,7 @@ class AnalogOutputFastChannel(Channel):
         "SOUR{ch}:BURS:INITValue?",
         "SOUR{ch}:BURS:INITValue %f",
         """ A floating point property that controls the initial voltage value,
-        from -2 V to 2V (+-1V for Original Gen), that appears on the fast analog output once it is enabled
+        from -1 V to 1V (+-2V for Gen 2), that appears on the fast analog output once it is enabled
         but before the signal is generated.""",
         validator=strict_range,
         values=OFFSETS,
@@ -361,7 +361,7 @@ class AnalogOutputFastChannel(Channel):
         "SOUR{ch}:BURS:LASTValue?",
         "SOUR{ch}:BURS:LASTValue %f",
         """ A floating point property that controls the end value of the
-        generated burst signal, from -2 V to 2V (+-1V for Original Gen).
+        generated burst signal, from -1 V to 1V (+-2V for Gen 2).
         The output will stay on this value until a new signal is generated.""",
         validator=strict_range,
         values=OFFSETS,
