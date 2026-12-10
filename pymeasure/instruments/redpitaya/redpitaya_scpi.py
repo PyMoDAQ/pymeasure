@@ -263,12 +263,12 @@ class AnalogOutputFastChannel(Channel):
 
     enable = Instrument.control(
         "OUTPUT{ch}:STATE?",
-        "OUTPUT{ch}:STATE %d",
+        "OUTPUT{ch}:STATE %s",
         """Control the enabled state of the specified fast analog output.
         When enabled, the signal does not start generating, until triggered""",
         validator=strict_discrete_set,
         map_values=True,
-        values={True: 1, False: 0},
+        values={True: "ON", False: "OFF"},
     )
 
     # Sweep mode
